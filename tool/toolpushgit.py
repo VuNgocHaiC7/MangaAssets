@@ -20,7 +20,8 @@ db = firestore.client()
 
 def get_raw_url(relative_path):
     """Generate Raw link from a relative path on GitHub"""
-    return f"https://raw.githubusercontent.com/{GITHUB_USER}/{GITHUB_REPO}/{GITHUB_BRANCH}/{relative_path.replace('\\', '/')}"
+    formatted_path = relative_path.replace('\\', '/')
+    return f"https://raw.githubusercontent.com/{GITHUB_USER}/{GITHUB_REPO}/{GITHUB_BRANCH}/{formatted_path}"
 
 def sync_to_github():
     """Automatically perform git add, commit, and push"""
